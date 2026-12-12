@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Door: Staff queue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="staff">
+  <header class="top">
+    <span class="brand">
+      <svg width="20" height="24" viewBox="0 0 22 26" aria-hidden="true"><rect x="2" y="1" width="18" height="22" rx="2" fill="none" stroke="#2C6E63" stroke-width="2"/><circle cx="15" cy="13" r="1.6" fill="#2C6E63"/><rect x="4" y="23.5" width="14" height="2" rx="1" fill="#F0B23E"/></svg>
+      One Door <small>Staff queue</small>
+    </span>
+    <div class="stats" id="stats" aria-live="polite"></div>
+    <nav class="top-actions" aria-label="Demo controls">
+      <span class="tag">Sample cases, staff and capacity</span>
+      <button type="button" id="reset" class="btn btn-quiet">Reset demo</button>
+    </nav>
+  </header>
+  <main class="desk">
+    <section class="panel" aria-labelledby="q-h">
+      <div class="panel-head"><h1 id="q-h">Queue</h1><span class="eyebrow">Most urgent first</span></div>
+      <div id="queue"></div>
+    </section>
+    <aside class="panel side" id="side" aria-live="polite"></aside>
+  </main>
+  <footer class="foot">Prototype. Not clinically reviewed. Staff see only what the student approved.</footer>
+
+  <dialog id="confirm-reset" aria-labelledby="reset-title">
+    <h2 id="reset-title">Reset the demo?</h2>
+    <p>Every case on this browser is deleted, including the student's, and the sample cases are loaded again.</p>
+    <div class="bar">
+      <button type="button" class="btn btn-ghost" value="keep">Cancel</button>
+      <button type="button" class="btn btn-danger" value="reset">Reset demo</button>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/staff.js"></script>
+</body>
+</html>

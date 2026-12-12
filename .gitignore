@@ -1,0 +1,10 @@
+# Private working files: not published
+*.pdf
+papers/
+*.png
+.claude/
+docs/
+OneDoor-workflow.txt
+Requirements.txt
+FINAL_PHASE_PLAN.md
+node_modules/
