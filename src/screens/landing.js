@@ -1,4 +1,4 @@
-// Landing page: hero on paper with the sample case slip on a marigold counter, a how-it-works strip, then one reading column + help aside
+// Landing page: pitch beside the three real steps, then one reading column + help aside
 import { t, getLang, setLang } from '../locales/index.js';
 import { APP_META, SURGE_CONFIG } from '../config/rules.config.js';
 import { loadDraft, deleteDraft, listAllCases } from '../core/caseService.js';
@@ -20,7 +20,6 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
   const howBtnArrow = `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
   container.innerHTML = `
-    <!-- Hero: the door, and the slip you get when you walk through it -->
     <div class="hero-band">
       <section class="hero-inner" id="landing-hero">
         <div class="hero-copy">
@@ -43,30 +42,15 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
           <p class="hero-micro">${esc(t('landing.heroMicro'))}</p>
         </div>
 
-        <div class="hero-art">
-        <figure class="slip" aria-label="${esc(t('landing.samplePreviewBadge'))}">
-          <figcaption class="slip-label">${esc(t('landing.samplePreviewBadge'))}</figcaption>
-          <p class="slip-no">OD-2026-7M2P</p>
-          <dl class="slip-rows">
-            <div><dt class="slip-label">${esc(t('landing.previewTimeline.assigned').split('·')[0].trim())}</dt><dd>${esc(t('landing.samplePreviewPerson'))}</dd></div>
-            <div><dt class="slip-label">${esc(t('tracker.nextDate').replace(/:$/, ''))}</dt><dd>${esc(t('landing.samplePreviewStep'))}</dd></div>
-            <div><dt class="slip-label">${esc(t('landing.previewTimeline.resolved'))}</dt><dd>${esc(t('landing.previewTimeline.resolvedSub'))}</dd></div>
-          </dl>
-          <span class="stamp" aria-hidden="true">${esc(t('landing.previewTimeline.received'))}</span>
-        </figure>
+        <div class="hero-how">
+          <h2 class="student-heading" id="how-title">${esc(t('landing.howTitle'))}</h2>
+          <ol class="steps">
+            ${howSteps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}
+          </ol>
+          <button type="button" class="btn-text" id="how-works-modal-btn">${esc(t('nav.howThisWorks'))}</button>
         </div>
       </section>
     </div>
-
-    <section class="how-rail" aria-labelledby="how-title">
-      <div class="how-rail-inner">
-        <h2 class="student-heading" id="how-title">${esc(t('landing.howTitle'))}</h2>
-        <ol class="steps steps-row">
-          ${howSteps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}
-        </ol>
-        <button type="button" class="btn-text" id="how-works-modal-btn">${esc(t('nav.howThisWorks'))}</button>
-      </div>
-    </section>
 
     <div class="landing-body">
       <div class="landing-main">

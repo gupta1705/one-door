@@ -1,6 +1,6 @@
 /* One Door — design tokens.
    Marigold is the one loud colour: the door, the focus ring, the thing you are on.
-   Everything else is ink on plain paper. Violet is reserved for the office stamp. */
+   Everything else is ink on plain paper. */
 :root {
   --bg: #FFFFFF;
   --surface: #FFFFFF;
@@ -18,7 +18,6 @@
   --brand: #F5B82E;
   --brand-ink: #221A14;
   --brand-tint: #FDF0CF;
-  --stamp: #4B3F9E;
 
   /* Interactive: ink buttons on paper */
   --accent: #221A14;
