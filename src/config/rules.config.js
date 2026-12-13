@@ -52,15 +52,16 @@ export const CORE_TEAMS = {
 export const HOLIDAYS_MMDD = new Set(['01-01', '01-26', '08-15', '10-02', '12-25', '12-26']);
 
 // Compute a realistic working date (Mon-Fri, skipping holidays) N working days ahead
+function isNonWorking(dt) {
+  const day = dt.getDay();
+  if (day === 0 || day === 6) return true;
+  const mm = String(dt.getMonth() + 1).padStart(2, '0');
+  const dd = String(dt.getDate()).padStart(2, '0');
+  return HOLIDAYS_MMDD.has(`${mm}-${dd}`);
+}
+
 export function addWorkingDays(startDate, workingDaysToAdd) {
   const d = new Date(startDate.getTime());
-  const isNonWorking = (dt) => {
-    const day = dt.getDay();
-    if (day === 0 || day === 6) return true;
-    const mm = String(dt.getMonth() + 1).padStart(2, '0');
-    const dd = String(dt.getDate()).padStart(2, '0');
-    return HOLIDAYS_MMDD.has(`${mm}-${dd}`);
-  };
   if (workingDaysToAdd <= 0) {
     while (isNonWorking(d)) d.setDate(d.getDate() + 1);
     return d;
@@ -71,6 +72,24 @@ export function addWorkingDays(startDate, workingDaysToAdd) {
     if (!isNonWorking(d)) remaining -= 1;
   }
   return d;
+}
+
+// Add N hours counted only inside office hours (Mon–Fri 09:00–17:30, holidays skipped).
+export function addWorkingHours(startDate, hours) {
+  let d = new Date(startDate.getTime());
+  let left = hours * 60;
+  const nextMorning = (dt) => { const n = new Date(dt); n.setDate(n.getDate() + 1); n.setHours(9, 0, 0, 0); return n; };
+  for (;;) {
+    if (isNonWorking(d)) { d = nextMorning(d); continue; }
+    const open = new Date(d); open.setHours(9, 0, 0, 0);
+    const close = new Date(d); close.setHours(17, 30, 0, 0);
+    if (d < open) d = open;
+    if (d >= close) { d = nextMorning(d); continue; }
+    const avail = (close - d) / 60000;
+    if (left <= avail) return new Date(d.getTime() + left * 60000);
+    left -= avail;
+    d = nextMorning(d);
+  }
 }
 
 export const RULE_MATRIX = [

@@ -6,7 +6,7 @@ import {
   SERVICE_DIRECTORY,
   SERVICE_DIRECTORY_OWNER,
 } from '../config/rules.config.js';
-import { clockState, timeRemainingText, evaluateRules } from '../core/ruleEngine.js';
+import { clockState, timeRemainingText, evaluateRules, summaryLinesForTeam } from '../core/ruleEngine.js';
 import { getCapacityMap, updateTeamCapacity, resetCapacity } from '../core/capacityService.js';
 import {
   listAllCases,
@@ -647,7 +647,7 @@ export function renderStaffWorkspace(container, { section = 'queue', navigate })
 
           <div class="card-subtle stack-8">
             <strong class="caption">Approved summary (PHQ-4 item answers hidden)</strong>
-            ${c.summary.map((line) => `<p class="small">${esc(line)}</p>`).join('')}
+            ${(session.role === 'staff' ? summaryLinesForTeam(c.summary, session.team) : c.summary.filter(Boolean)).map((line) => `<p class="small">${esc(line)}</p>`).join('')}
           </div>
 
           <div class="stack-8 small">

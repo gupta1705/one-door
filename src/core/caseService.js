@@ -6,6 +6,7 @@ import {
   TARGET_HOURS,
   SERVICE_DIRECTORY,
   createSampleCases,
+  addWorkingHours,
 } from '../config/rules.config.js';
 import { evaluateRules, clockState, getTargetHours } from './ruleEngine.js';
 import { sendNeutralNotification } from './notificationService.js';
@@ -184,6 +185,7 @@ export function createApprovedCase({
   approvedTeams,
   idempotencyKey,
   slotDateText = 'Next working day, 10:00',
+  caseId,
 }) {
   const cases = listAllCases();
   if (idempotencyKey) {
@@ -197,7 +199,10 @@ export function createApprovedCase({
   const consistentNeeds = deriveConsistentNeeds(answers, teams);
   const now = Date.now();
   const targetHrs = getTargetHours(routed.priority, settings.targetHours);
-  const targetAt = now + targetHrs * 3600e3;
+  // Crisis cover is 24/7; every other team only works office hours, so its promise must too.
+  const targetAt = routed.priority === '1-Critical'
+    ? now + targetHrs * 3600e3
+    : addWorkingHours(new Date(now), targetHrs).getTime();
 
   const subTasks = teams.map((teamName) => {
     const dir = SERVICE_DIRECTORY.find((d) => d.name === teamName);
@@ -212,7 +217,8 @@ export function createApprovedCase({
   });
 
   const coordinator = subTasks[0]?.owner || 'Riya Menon';
-  const id = generateCaseId(cases.map((c) => c.id));
+  const ids = cases.map((c) => c.id);
+  const id = caseId?.startsWith('OD-') && !ids.includes(caseId) ? caseId : generateCaseId(ids);
   const method = answers.contactMethod || 'text';
 
   const newCase = {

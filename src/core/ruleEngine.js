@@ -291,7 +291,7 @@ export function buildTemplateSummary(a) {
   const needs = (a.needs || []).filter((n) => NEED_PHRASE[n]).map((n) => NEED_PHRASE[n]);
   const followUps = a.followUps || {};
   const stressDetails = Object.entries(followUps)
-    .map(([k, v]) => (v.stress ? `${NEED_PHRASE[k] || k}: ${v.stress.toLowerCase()} stress` : null))
+    .map(([k, v]) => (v.stress ? `${NEED_PHRASE[k] || k}: ${v.stress.toLowerCase()}` : null))
     .filter(Boolean);
 
   let line1 = a.quickStart
@@ -300,12 +300,11 @@ export function buildTemplateSummary(a) {
       ? `I would like help with ${needs.length === 1 ? needs[0] : `${needs.slice(0, -1).join(', ')} and ${needs[needs.length - 1]}`}.`
       : 'I am not sure what I need yet.';
 
-  if (stressDetails.length > 0) line1 += ` (${stressDetails.join('; ')}).`;
+  if (stressDetails.length > 0) line1 += ` Stress about ${stressDetails.join('; ')}.`;
   if (followUps.Money?.missedBill) line1 += ' I recently missed a rent or bill payment.';
   if (a.deadline === 'week') line1 += ' I have a deadline within a week.';
   else if (a.deadline === 'month') line1 += ' I have a deadline within a month.';
   if (CONSEQUENCE_PHRASE[a.consequence]) line1 += ` ${CONSEQUENCE_PHRASE[a.consequence]}`;
-  if (a.leavingCourse) line1 += ' I have seriously thought about leaving my course.';
 
   const phqText = a.phq != null
     ? 'I completed the 2-week feelings check (staff see concern level only, never raw item answers).'
@@ -328,5 +327,17 @@ export function buildTemplateSummary(a) {
   const extraStr = a.extraNote ? `In my words: "${a.extraNote}"` : '';
   const line3 = [barriersStr, contactStr, extraStr].filter(Boolean).join(' ');
 
-  return [line1, line2, line3];
+  // Line 4 is kept separate (even when empty) so it can be shown only to teams that need it.
+  const line4 = a.leavingCourse ? 'I have seriously thought about leaving my course.' : '';
+  return [line1, line2, line3, line4];
+}
+
+// Line 2 (feelings, safety, daily impact) and line 4 (leaving course) are sensitive; other lines go to every team.
+const SENSITIVE_LINE_ACCESS = {
+  1: ['Wellbeing Advisers', 'Counselling', 'Duty Crisis Team'],
+  3: ['Wellbeing Advisers', 'Counselling', 'Duty Crisis Team', 'Academic Advising'],
+};
+
+export function summaryLinesForTeam(lines, team) {
+  return (lines || []).filter((line, i) => line && (!SENSITIVE_LINE_ACCESS[i] || SENSITIVE_LINE_ACCESS[i].includes(team)));
 }

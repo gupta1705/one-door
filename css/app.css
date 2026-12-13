@@ -81,6 +81,9 @@ h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible { outline: none
 }
 .demo-fab:hover { background: var(--surface-subtle); }
 .demo-fab.with-bottom-nav { bottom: 78px; }
+/* Lift the pill above fixed action bars so it never covers Continue */
+body:has(.sticky-action-bar) .demo-fab, body:has(.mobile-sticky-cta) .demo-fab { bottom: 96px; }
+body:has(.sticky-action-bar) .demo-popover, body:has(.mobile-sticky-cta) .demo-popover { bottom: 148px; }
 .demo-popover {
   position: fixed;
   right: 18px;

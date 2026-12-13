@@ -106,6 +106,13 @@ export function renderCheckin(container, { navigate, routeState = {}, openUrgent
       items.push(t('landing.talkCta'));
     } else if (pickedNeeds.length) {
       items.push(pickedNeeds.join(', '));
+      const stressVals = ['Not stressed', 'A little', 'Quite', 'Very'];
+      const stressLabels = t('checkin.stressOptions') || stressVals;
+      for (const k of answers.needs || []) {
+        const v = answers[`${k}.stress`];
+        if (v) items.push(`${needLabels[k] || k}: ${stressLabels[stressVals.indexOf(v)] || v}`);
+      }
+      if (answers['Money.missedBill']) items.push(`${t('checkin.missedBill')} ${answers['Money.missedBill'] === 'yes' ? t('checkin.yes') : t('checkin.no')}`);
     }
     if (answers.deadline && answers.deadline !== 'no') {
       items.push(dlLabels[answers.deadline] || answers.deadline);
@@ -184,7 +191,7 @@ export function renderCheckin(container, { navigate, routeState = {}, openUrgent
             `;
           }).join('')}
         </div>
-        ${validationError ? `<div class="field-error" role="alert">${iconAlert()}<span>${esc(validationError)}</span></div>` : `<p class="helper">${esc(t('checkin.pickOneHelper'))}</p>`}
+        ${validationError ? `<div class="field-error" role="alert">${iconAlert()}<span>${esc(validationError)}</span></div>` : (answers.needs || []).length ? '' : `<p class="helper">${esc(t('checkin.pickOneHelper'))}</p>`}
       `;
     } else if (step.need) {
       const needName = step.need;
@@ -406,7 +413,7 @@ export function renderCheckin(container, { navigate, routeState = {}, openUrgent
       <div class="checkin-page">
         <div class="checkin-main-col">
           <div class="row-between" style="margin-bottom:12px;">
-            <span class="caption tabular">${esc(t('nav.stepCounter', { current: stepIdx + 1, total: steps.length }))}</span>
+            <span class="caption tabular">${step.id === 'needs' ? '' : esc(t('nav.stepCounter', { current: stepIdx + 1, total: steps.length }))}</span>
             <div class="row-wrap">
               <button type="button" class="btn-quiet" id="checkin-delete">${esc(t('nav.deleteAnswers'))}</button>
               <button type="button" class="btn-quiet" id="checkin-quick-exit">${esc(t('nav.quickExit'))}</button>

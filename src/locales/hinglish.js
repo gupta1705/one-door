@@ -299,7 +299,7 @@ export default {
     title: 'Aapka plan',
     subtitle: 'Likhe hue university rules se match kiya gaya hai, AI se nahi. Koi priority label nahi dikhaya jata.',
     coordinatorTopLine: '{person} in sabhi {count} teams ko coordinate kar rahe hain — aapko sirf ek insaan ko follow karna hai.',
-    storyToDoorsTitle: 'Ek kahani -> {count} matched door(s)',
+    storyToDoorsTitle: 'Ek kahani → {count} matched teams',
     forNeed: 'Matched support team',
     whyMatchedLabel: 'Ye team kyun match hui',
     coordinatorLabel: 'Coordinator:',

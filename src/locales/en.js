@@ -298,7 +298,7 @@ export default {
     title: 'Your plan',
     subtitle: 'Routed by written university rules, not AI. No priority labels are shown to you.',
     coordinatorTopLine: '{person} coordinates all {count} — you only chase one person.',
-    storyToDoorsTitle: 'One story -> {count} matched door(s)',
+    storyToDoorsTitle: 'One story → {count} matched teams',
     forNeed: 'Matched support team',
     whyMatchedLabel: 'Why this team',
     coordinatorLabel: 'Coordinator:',

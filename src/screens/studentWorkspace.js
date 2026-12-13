@@ -66,7 +66,7 @@ export function renderStudentWorkspace(container, {
         const ageHours = (Date.now() - activeCase.createdAt) / 3600e3;
         const isSimulatedDay2 = ageHours < 48;
         const targetActuallyPassed = Date.now() > activeCase.targetAt;
-        const whenStr = new Date(activeCase.targetAt).toLocaleString([], { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+        const whenStr = new Date(activeCase.targetAt).toLocaleString([], { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
         let escalationBannerHtml = '';
         if (activeCase.escalated && activeCase.status !== 'Closed') {

@@ -1,7 +1,7 @@
 // Review Summary (2-Pane: editable summary + toggles on left; sticky per-team diff & in-place verification on right)
 import { t } from '../locales/index.js';
 import { toRuleAnswers } from '../core/checkinConfig.js';
-import { buildProvisionalPlan, buildTemplateSummary } from '../core/ruleEngine.js';
+import { buildProvisionalPlan, buildTemplateSummary, summaryLinesForTeam } from '../core/ruleEngine.js';
 import { getCapacityMap } from '../core/capacityService.js';
 import {
   loadDraft,
@@ -9,6 +9,8 @@ import {
   findOpenCaseByCategory,
   createApprovedCase,
   mergeIntoExistingCase,
+  generateCaseId,
+  listAllCases,
 } from '../core/caseService.js';
 import {
   getSession,
@@ -42,7 +44,7 @@ export function renderSummary(container, { navigate, routeState = {}, onAuthSucc
   let otpSent = false;
   let contactValue = rawAnswers.contactDetail || '';
   let verifyError = '';
-  const draftRef = routeState.draftRef || draft.draftRef || `REF-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+  const draftRef = routeState.draftRef || draft.draftRef || generateCaseId(listAllCases().map((c) => c.id));
   const idempotencyKey = routeState.idempotencyKey || draft.idempotencyKey || `idem-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
   function persistLocal(extra = {}) {
@@ -90,6 +92,7 @@ export function renderSummary(container, { navigate, routeState = {}, onAuthSucc
       approvedTeams: activeTeams,
       idempotencyKey,
       slotDateText,
+      caseId: draftRef,
     });
 
     navigate('/confirm', { caseId: caseRecord.id, answers: ruleAnswers });
@@ -121,7 +124,7 @@ export function renderSummary(container, { navigate, routeState = {}, onAuthSucc
 
             <div class="card stack-12">
               <strong class="small">${esc(t('summary.linesLabel'))}</strong>
-              ${summaryLines.map((line, i) => `
+              ${summaryLines.map((line, i) => !line ? '' : `
                 <div class="field">
                   <label class="sr-only" for="sum-line-${i}">Summary line ${i + 1}</label>
                   <textarea id="sum-line-${i}" class="textarea" rows="2" style="min-height:68px;" data-line-idx="${i}">${esc(line)}</textarea>
@@ -201,7 +204,7 @@ export function renderSummary(container, { navigate, routeState = {}, onAuthSucc
                         <span class="caption">${esc(card.person)}</span>
                       </div>
                       <p class="small">${esc(perTeamDiffText(card.service))}</p>
-                      <p class="caption muted" style="border-top:1px solid var(--border);padding-top:6px;">${esc(summaryLines[0] || '')}</p>
+                      ${summaryLinesForTeam(summaryLines, card.service).map((line) => `<p class="caption muted" style="border-top:1px solid var(--border);padding-top:6px;">${esc(line)}</p>`).join('')}
                     </div>
                   `).join('')}
                 </div>

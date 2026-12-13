@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluateRules, phqLevel, pickSlotOptions, clockState, buildTemplateSummary, explainMatchReason } from '../src/core/ruleEngine.js';
-import { DEFAULT_CAPACITY, addWorkingDays } from '../src/config/rules.config.js';
+import { evaluateRules, phqLevel, pickSlotOptions, clockState, buildTemplateSummary, explainMatchReason, summaryLinesForTeam } from '../src/core/ruleEngine.js';
+import { DEFAULT_CAPACITY, addWorkingDays, addWorkingHours } from '../src/config/rules.config.js';
 import { getVisibleSteps, toRuleAnswers } from '../src/core/checkinConfig.js';
 import { createApprovedCase, findOpenCaseByCategory, mergeIntoExistingCase, mergeDuplicateCasesByStaff, resetDemoData } from '../src/core/caseService.js';
 
@@ -83,7 +83,7 @@ test('Summary includes missed bill, stress, feelings check, safety, and custom w
     extraNote: 'Exams start Monday.',
   });
   const joined = lines.join(' ');
-  assert.ok(joined.includes('very stress'));
+  assert.ok(joined.includes('Stress about money: very.'));
   assert.ok(joined.includes('missed a rent or bill'));
   assert.ok(joined.includes('leaving my course'));
   assert.ok(joined.includes('feelings check'));
@@ -154,4 +154,29 @@ test('Single-screen PHQ-4 step, deadline consequence, and contactDetail normaliz
 
   const housingRisk = evaluateRules({ safety: 'Yes', practicalUrgency: 'yes', needs: ['Housing'], deadline: 'month', consequence: 'housing', phq: null });
   assert.equal(housingRisk.priority, '3-Moderate');
+});
+
+test('Each team only sees the summary lines meant for it', () => {
+  const lines = buildTemplateSummary({ needs: ['Money'], leavingCourse: true, safety: 'Yes', practicalUrgency: 'yes', phq: null });
+  const finance = summaryLinesForTeam(lines, 'Student Finance').join(' ');
+  const wellbeing = summaryLinesForTeam(lines, 'Wellbeing Advisers').join(' ');
+  const advising = summaryLinesForTeam(lines, 'Academic Advising').join(' ');
+  assert.ok(!finance.includes('leaving my course'));
+  assert.ok(!finance.includes('feel safe'));
+  assert.ok(wellbeing.includes('leaving my course') && wellbeing.includes('feel safe'));
+  assert.ok(advising.includes('leaving my course') && !advising.includes('feel safe'));
+  // Lines appended later (merged updates) are visible to every team.
+  assert.ok(summaryLinesForTeam([...lines, 'Update: hi'], 'Student Finance').includes('Update: hi'));
+});
+
+test('Reply deadlines count office hours only (Mon–Fri 09:00–17:30)', () => {
+  const sunEvening = new Date(2026, 11, 13, 16, 52); // Sunday
+  const due = addWorkingHours(sunEvening, 8);
+  assert.equal(due.getDay(), 1); // skips Sunday night: Mon 09:00 + 8h
+  assert.equal(due.getHours(), 17);
+  assert.equal(due.getMinutes(), 0);
+  const friAfternoon = new Date(2026, 11, 11, 16, 30);
+  const due2 = addWorkingHours(friAfternoon, 2);
+  assert.equal(due2.getDay(), 1); // 1h Fri + 1h Mon
+  assert.equal(due2.getHours(), 10);
 });

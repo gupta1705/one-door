@@ -299,7 +299,7 @@ export default {
     title: 'आपका प्लान',
     subtitle: 'लिखे हुए यूनिवर्सिटी नियमों से जुड़ा है, AI से नहीं। आपको कोई प्रायोरिटी लेबल नहीं दिखाया जाता।',
     coordinatorTopLine: '{person} इन सभी {count} टीमों का समन्वय कर रहे हैं — आपको सिर्फ़ एक व्यक्ति से बात रखनी है।',
-    storyToDoorsTitle: 'एक कहानी -> {count} चुनी गई टीम',
+    storyToDoorsTitle: 'एक कहानी → {count} चुनी गई टीम',
     forNeed: 'सुझाई गई सपोर्ट टीम',
     whyMatchedLabel: 'यह टीम क्यों चुनी गई',
     coordinatorLabel: 'कोऑर्डिनेटर:',
