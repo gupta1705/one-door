@@ -7,7 +7,6 @@ import { loadDraft, saveDraft } from '../core/caseService.js';
 import {
   esc,
   formatSlotDate,
-  getTeamMeta,
   iconCheck,
   iconClock,
   initials,
@@ -71,14 +70,13 @@ export function renderPlan(container, { navigate, routeState = {} }) {
           <!-- 3-Column Plan Cards -->
           <div class="plan-grid-3">
             ${plan.cards.map((card) => {
-              const meta = getTeamMeta(card.service);
               const primaryOpt = card.options[0];
               const dateStr = formatSlotDate(primaryOpt.inDays, primaryOpt.time);
               const eqOpt = card.options.find((o) => o.kind === 'equivalent');
               const checkBackDate = formatSlotDate(Math.min(2, Math.max(1, primaryOpt.inDays - 1)), '');
 
               return `
-                <article class="card-raised card-hover stack-12" style="border-top:4px solid ${esc(meta.color)};display:flex;flex-direction:column;justify-content:space-between;">
+                <article class="card-raised card-hover stack-12" style="border-top:3px solid var(--accent);display:flex;flex-direction:column;justify-content:space-between;">
                   <div class="stack-12">
                     <div class="row-between">
                       ${teamBadge(card.service)}

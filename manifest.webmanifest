@@ -4,8 +4,8 @@
   "description": "Calm, student-first front door to university support.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F8F6F1",
-  "theme_color": "#0E5A58",
+  "background_color": "#F5EEE4",
+  "theme_color": "#A84A23",
   "icons": [
     {
       "src": "./assets/door-icon.svg",

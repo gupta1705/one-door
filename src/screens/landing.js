@@ -46,7 +46,7 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
         <section class="hero-grid" id="landing-hero">
           <div>
             <div class="mobile-door-hero">${doorSvg(true)}</div>
-            <span class="pill pill-accent">${esc(t('landing.heroBadge'))}</span>
+            <p class="eyebrow">${esc(t('landing.heroBadge'))}</p>
             <h1 class="student-heading hero-title" tabindex="-1">${esc(t('landing.heroTitle'))}</h1>
             <p class="hero-sub">${esc(t('landing.heroSub'))}</p>
 
@@ -111,15 +111,15 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
           </div>
           <button type="button" class="btn-text" id="privacy-how-btn">${esc(t('landing.privacyLink'))}</button>
         </div>
-        <div class="grid-3">
+        <ul class="num-list">
           ${privacyTiles.map((tile, idx) => `
-            <article class="card card-hover stack-8">
-              <span class="step-num">${lineIcon(privacyIcons[idx % privacyIcons.length], 17)}</span>
-              <h3 style="font-size:18px;line-height:26px;">${esc(tile.title)}</h3>
-              <p class="small muted">${esc(tile.body)}</p>
-            </article>
+            <li>
+              <span class="num" style="color:var(--accent);">${lineIcon(privacyIcons[idx % privacyIcons.length], 26)}</span>
+              <h3>${esc(tile.title)}</h3>
+              <p>${esc(tile.body)}</p>
+            </li>
           `).join('')}
-        </div>
+        </ul>
       </div>
     </div>
 
@@ -133,15 +133,15 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
           </div>
           <button type="button" class="btn-text" id="how-works-modal-btn">${esc(t('nav.howThisWorks'))}</button>
         </div>
-        <div class="grid-3" style="margin-bottom:24px;">
+        <ol class="num-list" style="margin-bottom:28px;">
           ${howSteps.map((s, idx) => `
-            <article class="card card-hover stack-8">
-              <span class="step-num">${idx + 1}</span>
-              <h3 style="font-size:18px;line-height:26px;">${esc(s.title)}</h3>
-              <p class="small muted">${esc(s.body)}</p>
-            </article>
+            <li>
+              <span class="num">${String(idx + 1).padStart(2, '0')}</span>
+              <h3>${esc(s.title)}</h3>
+              <p>${esc(s.body)}</p>
+            </li>
           `).join('')}
-        </div>
+        </ol>
         <button type="button" class="btn-primary" id="mid-start-btn">${esc(t('landing.startCta'))}</button>
       </div>
     </div>
@@ -207,7 +207,7 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
         </section>
 
         <section style="margin-bottom:32px;">
-          <div class="card-raised" style="padding:28px;">
+          <div style="padding:32px 0;border-top:1.5px solid var(--text);">
             <h2 class="student-heading" style="margin-bottom:8px;">${esc(t('landing.finalTitle'))}</h2>
             <p class="muted" style="margin-bottom:20px;max-width:56ch;">${esc(t('landing.finalSub'))}</p>
             <div class="row-wrap">
