@@ -216,7 +216,7 @@ function renderTopbar() {
   const isStaffRoute = currentPath.startsWith('/staff');
 
   const studentAccountControl = session.verified && session.role === 'student'
-    ? `<button type="button" class="btn-signin-quiet" id="top-account-btn" style="color:var(--accent);font-weight:600;">${esc(session.name || t('nav.signedInStudent'))}</button>`
+    ? `<button type="button" class="btn-signin-quiet" id="top-account-btn" style="font-weight:700;">${esc(session.name || t('nav.signedInStudent'))}</button>`
     : `<button type="button" class="btn-signin-quiet" id="top-signin-btn">${esc(t('nav.signIn'))}</button>`;
 
   topbar.innerHTML = `

@@ -84,7 +84,7 @@ export function renderPlan(container, { navigate, routeState = {} }) {
                     </div>
 
                     <div style="display:flex;align-items:center;gap:12px;">
-                      <div style="width:44px;height:44px;border-radius:999px;background:var(--accent-tint);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;">
+                      <div class="monogram">
                         ${esc(initials(card.person))}
                       </div>
                       <div>

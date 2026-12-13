@@ -72,11 +72,12 @@ export function doorSvg(open = true, cls = '') {
 }
 
 export function logoSvg() {
-  return `<svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <path d="M16 54V12a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v42" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
-    <path d="M18 10l17 4.5v39.5l-17-4.5V10z" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="31" cy="33" r="2.2" fill="var(--accent)"/>
-    <path d="M10 54h44" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+  return `<svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    <rect width="64" height="64" rx="8" fill="#F5B82E"/>
+    <path d="M20 52V12h24v40" stroke="#221A14" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M20 12l15 4.5V54L20 52z" fill="#221A14"/>
+    <circle cx="31" cy="34" r="2.4" fill="#F5B82E"/>
+    <path d="M13 52h38" stroke="#221A14" stroke-width="4" stroke-linecap="round"/>
   </svg>`;
 }
 

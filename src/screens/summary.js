@@ -57,6 +57,8 @@ export function renderSummary(container, { navigate, routeState = {}, onAuthSucc
       ...extra,
     });
   }
+  // Save the reference straight away so a reload shows the same case ID the student already saw.
+  if (!draft.draftRef) persistLocal();
 
   function finalizeApproval() {
     const activeTeams = fullPlan.services.filter((s) => !excludedTeams.has(s));

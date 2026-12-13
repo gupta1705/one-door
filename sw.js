@@ -1,4 +1,4 @@
-const CACHE_NAME = 'one-door-v5';
+const CACHE_NAME = 'one-door-v6';
 const ASSETS = [
   './',
   './index.html',

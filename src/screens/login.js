@@ -53,12 +53,12 @@ export function renderLogin(container, { navigate, routeState = {}, onAuthSucces
         <aside class="login-left">
           <div style="max-width:440px;margin:0 auto;width:100%;" class="stack-24">
             <div class="stack-12">
-              <p class="eyebrow" style="color:var(--accent-tint);">${esc(t('login.leftEyebrow'))}</p>
+              <p class="eyebrow">${esc(t('login.leftEyebrow'))}</p>
               <h1 class="student-heading" style="font-size:clamp(28px,3.2vw,38px);line-height:1.15;" tabindex="-1">${esc(t('login.leftTitle'))}</h1>
               <p style="font-size:17px;line-height:26px;opacity:0.94;">${esc(t('login.leftPromise'))}</p>
             </div>
 
-            <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.22);border-radius:16px;padding:18px;" class="stack-8">
+            <div style="background:rgba(255,253,248,0.6);border-left:6px solid #221A14;padding:16px 18px;" class="stack-8">
               <div class="row-between">
                 <strong style="font-size:15px;">${esc(t('landing.samplePreviewPerson'))}</strong>
                 ${statusPill('In progress', t('tracker.stages.In progress'))}

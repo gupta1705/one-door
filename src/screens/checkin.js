@@ -13,15 +13,6 @@ import {
 import { saveDraft, loadDraft, deleteDraft } from '../core/caseService.js';
 import { esc, iconCheck, iconAlert, lineIcon, showToast } from '../ui/components.js';
 
-const NEED_ICON_MAP = {
-  Money: 'wallet',
-  Housing: 'home',
-  Studies: 'book',
-  Health: 'heart',
-  Loneliness: 'users',
-  'Not sure': 'compass',
-};
-
 export function renderCheckin(container, { navigate, routeState = {}, openUrgent, onQuickExit }) {
   const draftState = loadDraft();
   let answers = {};
@@ -180,13 +171,12 @@ export function renderCheckin(container, { navigate, routeState = {}, openUrgent
             return `
               <button type="button" class="option-card${sel ? ' selected' : ''}" data-need="${esc(k)}" aria-pressed="${sel}">
                 <span class="option-card-left">
-                  <span style="color:var(--accent);display:inline-flex;">${lineIcon(NEED_ICON_MAP[k] || 'compass', 19)}</span>
+                  <span class="option-indicator square">${sel ? iconCheck() : ''}</span>
                   <span class="stack-8" style="gap:2px;">
                     <strong>${esc(needLabels[k] || k)}</strong>
                     <span class="caption">${esc(needExamples[k] || '')}</span>
                   </span>
                 </span>
-                <span class="option-indicator square">${sel ? iconCheck() : ''}</span>
               </button>
             `;
           }).join('')}

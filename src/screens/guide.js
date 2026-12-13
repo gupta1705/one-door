@@ -1,6 +1,6 @@
 // First-time Guide (ONE clean screen showing 3 arch-card promises side-by-side + Escape/Close)
 import { t } from '../locales/index.js';
-import { doorSvg, esc } from '../ui/components.js';
+import { esc } from '../ui/components.js';
 
 export function renderGuide(container, { navigate, openHowModal }) {
   const cards = t('guide.cards') || [];
@@ -34,18 +34,9 @@ export function renderGuide(container, { navigate, openHowModal }) {
         <button type="button" class="btn-quiet" id="guide-close" aria-label="${esc(t('guide.closeBtn'))}">× ${esc(t('guide.closeBtn'))}</button>
       </div>
 
-      <div class="grid-3 card-enter" style="margin-bottom:28px;" role="region" aria-label="${esc(t('guide.title'))}">
-        ${cards.map((card, idx) => `
-          <article class="arch-card card-hover stack-12">
-            <div class="row-between">
-              <span class="step-num">${idx + 1}</span>
-              ${idx === cards.length - 1 ? doorSvg(true, 'door-svg') : ''}
-            </div>
-            <h2 class="student-heading" style="font-size:22px;line-height:30px;">${esc(card.title)}</h2>
-            <p class="small muted">${esc(card.body)}</p>
-          </article>
-        `).join('')}
-      </div>
+      <ol class="steps" style="max-width:640px;margin-bottom:28px;" aria-label="${esc(t('guide.title'))}">
+        ${cards.map((card) => `<li><h2 class="student-heading" style="font-size:22px;line-height:28px;">${esc(card.title)}</h2><p>${esc(card.body)}</p></li>`).join('')}
+      </ol>
 
       <div class="row-wrap">
         <button type="button" class="btn-primary" id="guide-start">${esc(t('guide.startNow'))}</button>
