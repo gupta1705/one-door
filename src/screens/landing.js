@@ -1,4 +1,4 @@
-// Landing page: marigold door hero with a sample case slip, then one plain reading column + help aside
+// Landing page: hero on paper with the sample case slip on a marigold counter, a how-it-works strip, then one reading column + help aside
 import { t, getLang, setLang } from '../locales/index.js';
 import { APP_META, SURGE_CONFIG } from '../config/rules.config.js';
 import { loadDraft, deleteDraft, listAllCases } from '../core/caseService.js';
@@ -23,7 +23,7 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
     <!-- Hero: the door, and the slip you get when you walk through it -->
     <div class="hero-band">
       <section class="hero-inner" id="landing-hero">
-        <div>
+        <div class="hero-copy">
           ${draft ? `
             <div class="hero-note">
               <span>${esc(t('brand.draftBanner'))}</span>
@@ -34,7 +34,7 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
             </div>
           ` : ''}
           ${surgeActive ? `<p class="hero-note">${esc(t('brand.surgeBanner'))}</p>` : ''}
-          <h1 class="student-heading hero-title" tabindex="-1">${esc(t('landing.heroTitle'))}</h1>
+          <h1 class="student-heading hero-title" tabindex="-1">${String(t('landing.heroTitle')).split(/(?<=[.।])\s+/).map((line) => `<span>${esc(line)}</span>`).join(' ')}</h1>
           <p class="hero-sub">${esc(t('landing.heroSub'))}</p>
           <div class="hero-cta-group">
             <button type="button" class="btn-primary btn-start" id="hero-start-btn">${esc(t('landing.startCta'))} ${howBtnArrow}</button>
@@ -43,6 +43,7 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
           <p class="hero-micro">${esc(t('landing.heroMicro'))}</p>
         </div>
 
+        <div class="hero-art">
         <figure class="slip" aria-label="${esc(t('landing.samplePreviewBadge'))}">
           <figcaption class="slip-label">${esc(t('landing.samplePreviewBadge'))}</figcaption>
           <p class="slip-no">OD-2026-7M2P</p>
@@ -53,22 +54,22 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
           </dl>
           <span class="stamp" aria-hidden="true">${esc(t('landing.previewTimeline.received'))}</span>
         </figure>
+        </div>
       </section>
     </div>
 
+    <section class="how-rail" aria-labelledby="how-title">
+      <div class="how-rail-inner">
+        <h2 class="student-heading" id="how-title">${esc(t('landing.howTitle'))}</h2>
+        <ol class="steps steps-row">
+          ${howSteps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}
+        </ol>
+        <button type="button" class="btn-text" id="how-works-modal-btn">${esc(t('nav.howThisWorks'))}</button>
+      </div>
+    </section>
+
     <div class="landing-body">
       <div class="landing-main">
-        <section>
-          <h2 class="student-heading">${esc(t('landing.howTitle'))}</h2>
-          <ol class="steps">
-            ${howSteps.map((s) => `<li><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></li>`).join('')}
-          </ol>
-          <div class="row-wrap">
-            <button type="button" class="btn-primary" id="mid-start-btn">${esc(t('landing.startCta'))}</button>
-            <button type="button" class="btn-text" id="how-works-modal-btn">${esc(t('nav.howThisWorks'))}</button>
-          </div>
-        </section>
-
         <section>
           <h2 class="student-heading">${esc(t('landing.privacyTitle'))}</h2>
           <ul class="promise-list">
@@ -158,7 +159,6 @@ export function renderLanding(container, { navigate, openUrgent, openHowModal, o
   const startTalk = () => navigate('/checkin', { quickStart: true, fresh: true });
 
   container.querySelector('#hero-start-btn')?.addEventListener('click', startNormal);
-  container.querySelector('#mid-start-btn')?.addEventListener('click', startNormal);
   container.querySelector('#final-start-btn')?.addEventListener('click', startNormal);
   container.querySelector('#sticky-start-btn')?.addEventListener('click', startNormal);
   container.querySelector('#hero-talk-btn')?.addEventListener('click', startTalk);

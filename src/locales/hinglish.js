@@ -58,7 +58,7 @@ export default {
   landing: {
     heroBadge: 'Closed-loop support: na chuppi, na baar-baar sunana.',
     heroTitle: 'Apni baat ek baar bolein. Chuppi mein wait na karein.',
-    heroSub: 'Apni baat ek baar bolein, approve karein kaun kya dekhega, named person aur sahi date paayein — aur jab tak madad na mile track karein. Likhe rules se chalta hai, AI se nahi.',
+    heroSub: 'Approve karein kaun kya dekhega, named person aur sahi date paayein — aur jab tak madad na mile track karein. Likhe rules se chalta hai, AI se nahi.',
     startCta: 'Check-in shuru karein',
     talkCta: 'Mujhe bas kisi se baat karni hai',
     proofChips: ['Named person', 'Honest date', 'Aapki OK se share'],

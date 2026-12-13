@@ -57,7 +57,7 @@ export default {
   landing: {
     heroBadge: 'Closed-loop support: no silence, no retelling.',
     heroTitle: 'Tell your story once. Never wait in silence.',
-    heroSub: 'Tell your story once, approve exactly who sees what, get a named person with an honest date — and track it until YOU confirm help arrived. Routed by written rules, not AI.',
+    heroSub: 'Approve exactly who sees what, get a named person with an honest date, and track it until you confirm help arrived. Routed by written rules, not AI.',
     startCta: 'Start check-in',
     talkCta: 'I just need to talk to someone',
     proofChips: ['Named person', 'Honest date', 'You approve who sees it'],

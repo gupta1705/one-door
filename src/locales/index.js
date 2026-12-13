@@ -6,10 +6,11 @@ export const LOCALES = { en, hi, hinglish };
 export const SUPPORTED_LANGS = ['en', 'hi', 'hinglish'];
 
 const STORAGE_KEY = 'onedoor_lang_v1';
+// Session-only: every fresh visit opens in English; a picked language holds while the tab is open.
 
 let currentLang = (() => {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
+    const saved = sessionStorage.getItem(STORAGE_KEY);
     return SUPPORTED_LANGS.includes(saved) ? saved : 'en';
   } catch {
     return 'en';
@@ -24,7 +25,7 @@ export function setLang(lang) {
   if (!SUPPORTED_LANGS.includes(lang)) return;
   currentLang = lang;
   try {
-    localStorage.setItem(STORAGE_KEY, lang);
+    sessionStorage.setItem(STORAGE_KEY, lang);
   } catch {
     // ignore storage failures
   }
