@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Local backups and working docs (kept on disk, not published)
+*.zip
+backup_and_clean.py
+Workj/
+*.pdf
+Screenshot*
+FINAL_PHASE_PLAN.md
+OneDoor-workflow.txt
+Requirements.txt
+.claude/
+node_modules/
